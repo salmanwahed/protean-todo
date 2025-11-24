@@ -28,7 +28,7 @@ def main():
 
     # Initialize domain and providers immediately (we won't run the original steps below).
     domain.init()
-    print("  ✓ Domain initialized (TodoApp)")
+    print("=>Domain initialized (TodoApp)")
 
     with domain.domain_context():
         # Create only the schema/artifact if provider supports it.
@@ -37,19 +37,19 @@ def main():
             create_tables = getattr(provider, "_create_database_artifacts", None)
             if callable(create_tables):
                 create_tables()
-                print("  ✓ Database artifacts created for TodoItem")
+                print("=>Database artifacts created for TodoItem")
 
         # Instantiate a TodoItem aggregate.
 
         todo = TodoItem(title="Need to learn protean")
-        print(f"  ✓ TodoItem instance created (id: {todo.id})")
+        print(f"=>TodoItem instance created (id: {todo.id})")
         repo = domain.repository_for(TodoItem)
         repo.add(todo)
         todo_id = todo.id
-        print(f"  ✓ TodoItem persisted (id: {todo_id})")
+        print(f"=>TodoItem persisted (id: {todo_id})")
         loaded_todo = repo.get(todo_id)
-        print(f"  ✓ TodoItem retrieved (id: {loaded_todo.id})")
-        print(f"  ✓ Title: {loaded_todo.title}")
+        print(f"=>TodoItem retrieved (id: {loaded_todo.id})")
+        print(f"=>Title: {loaded_todo.title}")
 
 if __name__ == '__main__':
     main()
